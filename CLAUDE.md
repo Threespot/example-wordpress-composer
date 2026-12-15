@@ -58,7 +58,7 @@ Platform: **PHP 8.3** (pinned in `composer.json` config.platform). `.tool-versio
 
 - `phpstan` — static analysis (see README for setup)
 - `phpcs` / `phpcbf` — coding standards (config in `phpcs.xml.dist`, uses `pantheon-systems/pantheon-wp-coding-standards`)
-- `unit-test` — runs `phpunit tests/unit/*`
+- `unit-test` — runs PHPUnit on `tests/Unit/` (capital U: CircleCI runs Linux, where `tests/unit` is a different folder)
 - `lint` — `php -l` syntax check across `web/wp-content`
 - `theme:dev` / `theme:build` — proxies `yarn start` / `yarn build` inside `web/wp-content/themes/sage`
 - `replace-fixme` — fills in `fixme-app-name` placeholders in `deploy:*` scripts (run once per new project)

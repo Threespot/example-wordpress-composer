@@ -3,12 +3,27 @@
 set -eo pipefail
 
 #
-# This script runs static tests which
-# can be performed without code execution.
+# This script runs the static tests (lint, phpcs, PHPStan)
+# and the unit tests. None of them need a WordPress site.
 #
 
 # Run composer install to get the vendor directory
 composer install --no-ansi --no-interaction --optimize-autoloader --no-progress
+
+# Unit tests (PHPUnit + Brain Monkey) in tests/Unit. They run in the background
+# during the static tests, so they don't slow down the deploy. The end of this
+# script prints their output and checks their result.
+#
+# The Patchwork cache makes them about 4 times faster on CircleCI. It's set here
+# and not in patchwork.json, because the tests crash in a worktree inside the
+# repo folder when both copies of that file set a cache.
+if [ -n "$CI" ]; then
+    mkdir -p /tmp/patchwork-cache
+    sed -i '1s|{|{ "cache-path": "/tmp/patchwork-cache",|' patchwork.json
+fi
+unit_tests_log=$(mktemp)
+composer -n unit-test -- --no-progress > "$unit_tests_log" 2>&1 &
+unit_tests_pid=$!
 
 # Lint php code for syntax errors. `composer lint` reads the file list from
 # `git ls-files` and excludes web/wp-content/plugins, so third-party plugin
@@ -32,3 +47,9 @@ fi
 
 # Static analysis (PHPStan + szepeviktor/phpstan-wordpress)
 composer -n phpstan
+
+# Wait for the unit tests, and fail this job if one failed
+unit_tests_exit=0
+wait "$unit_tests_pid" || unit_tests_exit=$?
+cat "$unit_tests_log"
+exit "$unit_tests_exit"
