@@ -66,12 +66,12 @@ Scripts that run automated tests. Feel free to add or remove scripts here depend
 #### Github Actions Workflows `.ci/.github`
 This folder should be copied to .github folder in root to enable Github Actions. Also, some secrets need to be added to Github Actions configuration.
 
-**Static Testing** `.ci/test/static` and `tests/unit`
-Static tests analyze code without executing it. It is good at detecting syntax error but not functionality.
+**Static and Unit Testing** `.ci/test/static` and `tests/Unit`
+Static tests analyze code without executing it, so they find syntax and type errors. Unit tests run the code and check what it returns.
 
-- `.ci/test/static/run` Runs [PHPStan](https://phpstan.org/) static analysis (via [`szepeviktor/phpstan-wordpress`](https://github.com/szepeviktor/phpstan-wordpress)) and [PHP syntax checking](https://www.php.net/manual/en/function.php-check-syntax.php). See [Static Analysis](#static-analysis-phpstan) below for usage.
-- `tests/unit/bootstrap.php` Bootstraps the Composer autoloader
-- `tests/unit/TestAssert.php` An example Unit test. Project specific test files will need to be created in `tests/unit`.
+- `.ci/test/static/run` Runs [PHPStan](https://phpstan.org/) static analysis (via [`szepeviktor/phpstan-wordpress`](https://github.com/szepeviktor/phpstan-wordpress)) and [PHP syntax checking](https://www.php.net/manual/en/function.php-check-syntax.php). See [Static Analysis](#static-analysis-phpstan) below for usage. It also runs the unit tests (`composer unit-test`) in the background, and a failing test blocks the deploy.
+- `tests/Unit/bootstrap.php` Bootstraps the Composer autoloader and loads the code under test
+- `tests/Unit/ExampleTest.php` An example unit test. Add project-specific tests in `tests/Unit` (capital U: CircleCI runs Linux, where `tests/unit` is a different folder).
 
 **Visual Regression Testing** `.ci/test/visual-regression`
 Visual regression testing uses a headless browser to take screenshots of web pages and compare them for visual differences.

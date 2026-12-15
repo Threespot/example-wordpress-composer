@@ -290,7 +290,8 @@
     "ci": [
       "@lint",
       "@phpcs",
-      "@phpstan"
+      "@phpstan",
+      "@unit-test"
     ],
     "deploy:test": "terminus env:deploy fixme-app-name.test && terminus env:clear-cache fixme-app-name.test",
     "deploy:live": "terminus env:deploy fixme-app-name.live",
