@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "b82401fce52bfe5e2f51d7296fe93aef",
+    "content-hash": "13075ce4aedca6365ca8c9625925a2ac",
     "packages": [
         {
             "name": "admin-columns/admin-columns-pro",
@@ -8050,16 +8050,16 @@
         },
         {
             "name": "threespot/wp-base-config",
-            "version": "0.2.4",
+            "version": "0.2.25",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Threespot/wp-base-config.git",
-                "reference": "689cdbe6fa849ae6e02237bbaf9a5b835eac2cff"
+                "reference": "dc62e289bdb34d01b35882662c406a459682b5d5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Threespot/wp-base-config/zipball/689cdbe6fa849ae6e02237bbaf9a5b835eac2cff",
-                "reference": "689cdbe6fa849ae6e02237bbaf9a5b835eac2cff",
+                "url": "https://api.github.com/repos/Threespot/wp-base-config/zipball/dc62e289bdb34d01b35882662c406a459682b5d5",
+                "reference": "dc62e289bdb34d01b35882662c406a459682b5d5",
                 "shasum": ""
             },
             "require": {
@@ -8073,10 +8073,12 @@
             "type": "library",
             "autoload": {
                 "psr-4": {
+                    "Threespot\\Wp\\Cli\\": "src/Cli/",
                     "Threespot\\Wp\\MuPlugins\\": "src/MuPlugins/"
                 },
                 "files": [
                     "src/Helpers/author.php",
+                    "src/Helpers/facetwp.php",
                     "src/Helpers/general.php",
                     "src/Helpers/image.php",
                     "src/Helpers/menu.php",
@@ -8110,10 +8112,10 @@
             "description": "Reusable WordPress mu-plugin modules and helper functions shared across Threespot sites.",
             "homepage": "https://github.com/threespot/wp-base-config",
             "support": {
-                "source": "https://github.com/Threespot/wp-base-config/tree/0.2.4",
+                "source": "https://github.com/Threespot/wp-base-config/tree/0.2.25",
                 "issues": "https://github.com/Threespot/wp-base-config/issues"
             },
-            "time": "2026-09-01T22:16:14+00:00"
+            "time": "2026-12-18T15:07:30+00:00"
         },
         {
             "name": "vlucas/phpdotenv",

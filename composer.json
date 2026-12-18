@@ -154,7 +154,7 @@
     "roots/bedrock-disallow-indexing": "^2.0",
     "roots/wordpress": "~7.1.0",
     "roots/wp-config": "^1.0.0",
-    "threespot/wp-base-config": "^0.2.4",
+    "threespot/wp-base-config": "^0.2.25",
     "vlucas/phpdotenv": "^5.4",
     "wp-plugin/acf-gravityforms-add-on": "^1.3.10",
     "wp-plugin/admin-menu-editor": "^1.12.4",
